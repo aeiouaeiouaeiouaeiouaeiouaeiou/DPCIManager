@@ -235,7 +235,7 @@
     NSSavePanel *sp = NSSavePanel.savePanel;
     [sp setDirectoryURL:[NSURL URLWithString:[NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES) firstObject]]];
     [sp setAllowedFileTypes:@[@"txt"]];
-    [sp beginSheetModalForWindow:NSApp.mainWindow completionHandler:^(NSInteger result){
+    [sp beginSheetModalForWindow:[NSApp mainWindow] completionHandler:^(NSInteger result){
         if(result == NSFileHandlingPanelOKButton){
             [sp orderOut:self];
             [deviceList writeToURL:sp.URL atomically:YES encoding:NSUTF8StringEncoding error:nil];
